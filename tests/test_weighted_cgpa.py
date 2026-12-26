@@ -44,10 +44,10 @@ def test_calculate_weighted_cgpa_rejects_invalid_values(semesters):
         calculate_weighted_cgpa(semesters)
 
 
-def test_cli_accepts_repeated_sem_options():
+def test_cli_accepts_positional_semester_pairs():
     result = CliRunner().invoke(
         app,
-        ["weighted-cgpa", "--sem", "8.4:20", "--sem", "9.1:24"],
+        ["weighted-cgpa", "8.4:20 9.1:24"],
     )
 
     assert result.exit_code == 0
@@ -59,7 +59,7 @@ def test_cli_accepts_repeated_sem_options():
     ["8.4", "8.4:20:1", "not-a-grade:20", "8.4:not-credits"],
 )
 def test_cli_rejects_malformed_sem_values(semester):
-    result = CliRunner().invoke(app, ["weighted-cgpa", "--sem", semester])
+    result = CliRunner().invoke(app, ["weighted-cgpa", semester])
 
     assert result.exit_code == 1
     assert "SGPA:credits" in result.output
@@ -73,7 +73,7 @@ def test_cli_rejects_malformed_sem_values(semester):
     ],
 )
 def test_cli_rejects_invalid_semester_values(semester, message):
-    result = CliRunner().invoke(app, ["weighted-cgpa", "--sem", semester])
+    result = CliRunner().invoke(app, ["weighted-cgpa", semester])
 
     assert result.exit_code == 1
     assert message in result.output
@@ -82,7 +82,7 @@ def test_cli_rejects_invalid_semester_values(semester, message):
 def test_cli_json_output():
     result = CliRunner().invoke(
         app,
-        ["weighted-cgpa", "--sem", "8.4:20", "--sem", "9.1:24", "--json"],
+        ["weighted-cgpa", "8.4:20 9.1:24", "--json"],
     )
 
     assert result.exit_code == 0

@@ -29,33 +29,33 @@ def calculate_weighted_cgpa(inputs: list[tuple[Decimal, int]]) -> Decimal:
 
 
 def _parse_semester(value: str) -> tuple[Decimal, int]:
+    # Example: "a:b c:d" becomes [(a, b), (c, d)].
     parts = value.split(":")
     if len(parts) != 2:
-        raise ValueError("Each --sem value must use SGPA:credits format, e.g. 8.4:20")
+        raise ValueError("Each semester must use SGPA:credits format, e.g. 8.4:20")
 
     try:
         return Decimal(parts[0]), int(parts[1])
     except (InvalidOperation, ValueError) as e:
         raise ValueError(
-            "Each --sem value must use SGPA:credits format, e.g.--sem 8.4:20"
+            "Each semester must use SGPA:credits format, e.g. 8.4:20"
         ) from e
 
 
 @app.command()
 def weighted_cgpa(
-    semesters: list[str] = typer.Option(
-        [],
-        "--sem",
-        help="Semester SGPA and credits as SGPA:credits; repeat for each semester.",
+    semesters: str = typer.Argument(
+        ...,
+        help="Semester SGPA:credits pairs separated by spaces.",
     ),
     json_output: bool = typer.Option(False, "--json", help="Output result as JSON."),
 ):
     """Calculate your weighted CGPA.
 
-    Example: rvce weighted-cgpa --sem 8.4:20 --sem 9.1:24
+    Example: rvce weighted-cgpa "8.4:20 9.1:24"
     """
     try:
-        inputs = [_parse_semester(value) for value in semesters]
+        inputs = [_parse_semester(value) for value in semesters.split()]
         result = calculate_weighted_cgpa(inputs)
         if json_output:
             typer.echo(json.dumps({"weighted_cgpa": str(result)}))
