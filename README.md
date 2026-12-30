@@ -9,6 +9,7 @@ Small, useful terminal utilities for RVCE students, built by students as part of
 | `rvce cgpa --sgpa 8.4 9.1 8.7 8.9` | Calculates your CGPA from semester SGPAs | Ready |
 | `rvce attendance --attended 32 --total 42 --target 85` | Tells you how many classes you need to reach a target | Ready |
 | `rvce contests --upcoming` | Lists upcoming Codeforces contests | Ready |
+| `rvce now --file timetable.csv` | Shows your current and next class | Ready |
 
 ## Usage
 
@@ -39,6 +40,25 @@ Output:
 ```text
 Current: 76.2%  |  You need to attend the next 25 classes to reach 85%.
 ```
+
+### Check your current and next class
+
+Provide a weekly timetable CSV with `day,start,end,subject,room` columns:
+
+```csv
+day,start,end,subject,room
+Mon,09:00,10:00,DBMS,A101
+Mon,11:00,12:00,Maths,A102
+```
+
+Then run:
+
+```bash
+rvce now --file timetable.csv
+```
+
+The command uses IST and reports the class in progress, the next class, or if
+there are no more classes today.
 
 ### Find upcoming Codeforces contests
 
